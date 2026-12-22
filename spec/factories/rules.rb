@@ -3,8 +3,7 @@ FactoryBot.define do
     sequence(:name) { |n| "Rule #{n}" }
     priority { 1 }
     active { true }
-    conditions { { "all" => [{ "field" => "order_value_cents", "operator" => ">", "value" => 5000 }] } }
+    conditions { { "all" => [ { "field" => "order_value_cents", "operator" => ">", "value" => 5000 } ] } }
     actions { { "set_decision" => "approved" } }
   end
 end
-

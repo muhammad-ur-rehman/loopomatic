@@ -1,9 +1,14 @@
 require "rails_helper"
 
-RSpec.describe Services::ReturnRequestProcessor do
+RSpec.describe ReturnRequestProcessor do
   describe ".process" do
+    before do
+      Rule.delete_all
+      allow(ExternalApiClient).to receive(:enrich)
+    end
+
     it "applies matching rules and updates the record" do
-      rule = create(
+      create(
         :rule,
         conditions: {
           "all" => [
@@ -14,17 +19,16 @@ RSpec.describe Services::ReturnRequestProcessor do
         actions: { "set_decision" => "approved", "set_resolution" => "refund" }
       )
 
-      request = create(
+      return_request = create(
         :return_request,
         reason: "damaged",
         order_value_cents: 5000
       )
 
-      described_class.process(request)
+      described_class.process(return_request)
 
-      expect(request.reload.decision).to eq("approved")
-      expect(request.resolution).to eq("refund")
+      expect(return_request.reload.decision).to eq("approved")
+      expect(return_request.resolution).to eq("refund")
     end
   end
 end
-

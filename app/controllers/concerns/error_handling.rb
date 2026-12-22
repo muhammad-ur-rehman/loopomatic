@@ -8,7 +8,11 @@ module ErrorHandling
   private
 
   def render_unprocessable_entity(exception)
-    render_error("Validation failed.", status: :unprocessable_entity, details: exception.record.errors.full_messages)
+    render_error_response(
+      "Validation failed.",
+      status: :unprocessable_content,
+      html_message: "Validation failed.",
+      details: exception.record.errors.full_messages
+    )
   end
 end
-

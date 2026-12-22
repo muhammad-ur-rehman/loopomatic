@@ -1,7 +1,7 @@
 class Rule < ApplicationRecord
-  validates :name, presence: true
+  validates :name, presence: true, uniqueness: true
   validates :priority, numericality: { only_integer: true }
-  validates :active, inclusion: { in: [true, false] }
+  validates :active, inclusion: { in: [ true, false ] }
 
   scope :active, -> { where(active: true) }
   scope :inactive, -> { where(active: false) }

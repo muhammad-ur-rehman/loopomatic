@@ -1,7 +1,7 @@
 class ReturnRequestsController < ApplicationController
   include ReturnRequestParams
 
-  before_action :set_return_request, only: [:show]
+  before_action :set_return_request, only: [ :show ]
 
   def index
     @return_requests = ReturnRequest.order(created_at: :desc)
@@ -25,8 +25,10 @@ class ReturnRequestsController < ApplicationController
 
   def create
     @return_request = ReturnRequest.new(parsed_return_request_params)
+    @return_request.metadata_input = raw_metadata if raw_metadata.present?
+    @return_request.errors.add(:metadata, metadata_parse_error) if metadata_parse_error
 
-    if @return_request.save
+    if metadata_parse_error.nil? && @return_request.save
       ReturnRequestProcessorJob.perform_later(@return_request.id)
       respond_to do |format|
         format.json { render_success(success_payload_for(@return_request), status: :accepted) }
@@ -51,8 +53,8 @@ class ReturnRequestsController < ApplicationController
       :currency,
       :reason,
       :description,
+      :metadata,
       metadata: {}
     )
   end
 end
-

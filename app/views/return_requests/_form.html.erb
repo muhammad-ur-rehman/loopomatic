@@ -11,12 +11,12 @@
   <% end %>
 
   <div class="field">
-    <%= form.label :order_id %>
+    <%= form.label :order_id, "Order ID" %>
     <%= form.text_field :order_id, required: true %>
   </div>
 
   <div class="field">
-    <%= form.label :customer_id %>
+    <%= form.label :customer_id, "Customer ID" %>
     <%= form.text_field :customer_id, required: true %>
   </div>
 
@@ -49,7 +49,7 @@
 
   <div class="field">
     <%= form.label :metadata, "Metadata (JSON, optional)" %>
-    <%= form.text_area :metadata, placeholder: '{"country": "DE", "channel": "online_store"}' %>
+    <%= form.text_area :metadata, value: metadata_field_value(return_request), placeholder: '{"country": "DE", "channel": "online_store"}' %>
     <small>Optional JSON metadata (e.g., country code, channel)</small>
   </div>
 
@@ -57,4 +57,3 @@
     <%= form.submit submit_label || "Save" %>
   </div>
 <% end %>
-

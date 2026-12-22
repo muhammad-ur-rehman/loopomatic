@@ -1,4 +1,4 @@
-<% if requests.any? %>
+<% if return_requests.any? %>
   <table>
     <thead>
       <tr>
@@ -13,16 +13,16 @@
       </tr>
     </thead>
     <tbody>
-      <% requests.each do |request| %>
+      <% return_requests.each do |return_request| %>
         <tr>
-          <td><%= request.order_id %></td>
-          <td><%= request.customer_id %></td>
-          <td><%= request.order_value_cents %> <%= request.currency %></td>
-          <td><%= request.reason %></td>
-          <td><strong><%= request.decision || "Pending" %></strong></td>
-          <td><strong><%= request.resolution || "None" %></strong></td>
-          <td><%= request.created_at.strftime("%Y-%m-%d %H:%M") %></td>
-          <td><%= link_to "View", request %></td>
+          <td><%= return_request.order_id %></td>
+          <td><%= return_request.customer_id %></td>
+          <td><%= return_request.order_value_cents %> <%= return_request.currency %></td>
+          <td><%= return_request.reason %></td>
+          <td><strong><%= return_request.decision || "Pending" %></strong></td>
+          <td><strong><%= return_request.resolution || "None" %></strong></td>
+          <td><%= return_request.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+          <td><%= link_to "View", return_request %></td>
         </tr>
       <% end %>
     </tbody>
@@ -30,4 +30,3 @@
 <% else %>
   <p>No return requests yet. <%= link_to "Create one", new_return_request_path %> to get started.</p>
 <% end %>
-
