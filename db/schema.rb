@@ -10,32 +10,38 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_29_172133) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "return_requests", force: :cascade do |t|
     t.jsonb "ai_classification"
     t.datetime "created_at", null: false
-    t.string "currency"
-    t.string "customer_id"
-    t.string "decision"
-    t.text "description"
-    t.jsonb "metadata"
-    t.string "order_id"
-    t.integer "order_value_cents"
-    t.string "reason"
-    t.string "resolution"
+    t.string "currency", null: false
+    t.string "customer_id", null: false
+    t.string "decision", default: "pending", null: false
+    t.text "description", null: false
+    t.jsonb "metadata", default: {}, null: false
+    t.string "order_id", null: false
+    t.integer "order_value_cents", null: false
+    t.string "reason", null: false
+    t.string "resolution", default: "none", null: false
     t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_return_requests_on_created_at"
+    t.index ["customer_id"], name: "index_return_requests_on_customer_id"
+    t.index ["decision"], name: "index_return_requests_on_decision"
+    t.index ["order_id"], name: "index_return_requests_on_order_id"
   end
 
   create_table "rules", force: :cascade do |t|
-    t.jsonb "actions"
-    t.boolean "active"
-    t.jsonb "conditions"
+    t.jsonb "actions", default: {}, null: false
+    t.boolean "active", default: true, null: false
+    t.jsonb "conditions", default: {}, null: false
     t.datetime "created_at", null: false
-    t.string "name"
-    t.integer "priority"
+    t.string "name", null: false
+    t.integer "priority", null: false
     t.datetime "updated_at", null: false
+    t.index ["active", "priority"], name: "index_rules_on_active_and_priority"
+    t.index ["name"], name: "index_rules_on_name", unique: true
   end
 end

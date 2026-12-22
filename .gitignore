@@ -31,3 +31,9 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+# Ignore RSpec status persistence
+/spec/examples.txt
+
+# Ignore local Redis dumps
+/dump.rdb
+

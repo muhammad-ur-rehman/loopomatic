@@ -31,4 +31,3 @@ RSpec.describe ReturnRequest, type: :model do
     end
   end
 end
-

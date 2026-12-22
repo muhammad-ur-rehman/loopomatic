@@ -1,9 +1,6 @@
 require "rails_helper"
 
 RSpec.describe ReturnRequestsController, type: :controller do
-  before do
-    ActiveJob::Base.queue_adapter = :test
-  end
   describe "POST /return_requests" do
     let(:valid_params) do
       {
@@ -26,4 +23,3 @@ RSpec.describe ReturnRequestsController, type: :controller do
     end
   end
 end
-

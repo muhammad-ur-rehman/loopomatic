@@ -1,20 +1,16 @@
 require "sidekiq/web"
 
 Rails.application.routes.draw do
-  mount Sidekiq::Web => "/sidekiq"
+  mount Sidekiq::Web => "/sidekiq" if Rails.env.development?
 
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Return Requests API and UI
-  resources :return_requests, only: [:index, :show, :new, :create]
+  resources :return_requests, only: [ :index, :show, :new, :create ]
 
-  # IntegrationsVehicle Models
-  get '/integrations/vehicle_models', to: 'integrations#vehicle_models'
-  get '/integrations/discontinued_models', to: 'integrations#discontinued_models'
+  get "/integrations/vehicle_models", to: "integrations#vehicle_models"
+  get "/integrations/discontinued_models", to: "integrations#discontinued_models"
 
-  # Rules
-  resources :rules, only: [:index]
+  resources :rules, only: [ :index ]
 
-  # Root path
-  root 'return_requests#index'
+  root "return_requests#index"
 end
