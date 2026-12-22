@@ -271,14 +271,9 @@ Key specs:
 - `spec/services/discontinued_models_calculator_spec.rb`
 - `spec/jobs/return_request_processor_job_spec.rb`
 
-## Controller Helpers
+## Controllers
 
-Two concerns keep controllers consistent:
-
-- `Respondable` (JSON helpers and format-aware error responses)
-- `ErrorHandling` (validation errors mapped to HTML or JSON)
-
-Both are included in `ApplicationController`.
+`ApplicationController` handles missing records for HTML and JSON. Return request create keeps metadata parsing in the controller, since the HTML form posts a JSON string and the API posts an object.
 
 ## Sample Data
 

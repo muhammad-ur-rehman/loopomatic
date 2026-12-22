@@ -31,9 +31,6 @@ class RuleEvaluator
 
     apply_actions
     true
-  rescue ArgumentError, ActiveRecord::RecordInvalid => e
-    Rails.logger.error("Failed to apply actions for rule #{rule.id}: #{e.message}")
-    raise
   end
 
   private

@@ -4,7 +4,6 @@ class Rule < ApplicationRecord
   validates :active, inclusion: { in: [ true, false ] }
 
   scope :active, -> { where(active: true) }
-  scope :inactive, -> { where(active: false) }
   scope :by_priority, -> { order(priority: :asc) }
 
   def self.active_by_priority

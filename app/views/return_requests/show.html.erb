@@ -10,9 +10,9 @@
 <h3>AI Classification</h3>
 <% if @return_request.ai_classification.present? %>
   <div class="json-display">
-    <strong>Category:</strong> <%= @return_request.ai_classification["category"] || @return_request.ai_classification[:category] %><br>
-    <strong>Confidence:</strong> <%= (@return_request.ai_classification["confidence"] || @return_request.ai_classification[:confidence] || 0) * 100 %>%<br>
-    <strong>Tags:</strong> <%= Array(@return_request.ai_classification["tags"] || @return_request.ai_classification[:tags]).join(", ") %>
+    <strong>Category:</strong> <%= @return_request.ai_classification["category"] %><br>
+    <strong>Confidence:</strong> <%= (@return_request.ai_classification["confidence"] || 0) * 100 %>%<br>
+    <strong>Tags:</strong> <%= Array(@return_request.ai_classification["tags"]).join(", ") %>
   </div>
 <% else %>
   <p>No AI classification available</p>

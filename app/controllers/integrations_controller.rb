@@ -10,11 +10,11 @@ class IntegrationsController < ApplicationController
 
     models = VehicleModelsClient.fetch_models(make: make, year: year)
 
-    render_success({
+    render json: {
       make: make,
       year: year,
       models: models
-    })
+    }
   end
 
   def discontinued_models
@@ -35,7 +35,7 @@ class IntegrationsController < ApplicationController
       gap_years: gap_years
     )
 
-    render_success(result)
+    render json: result
   rescue ArgumentError => e
     render_error(e.message, status: :bad_request)
   end
